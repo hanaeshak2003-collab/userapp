@@ -33,6 +33,35 @@ class _HomeScreenState extends State<HomeScreen> {
   // add selection tracking
   final Set<String> _selectedIds = {};
 
+  // ==================== CATEGORIES NAVIGATION ====================
+  final List<String> categories = [
+    "All",
+    "Pizza",
+    "Main Course",
+    "Pasta",
+    "Burger",
+    "Salads",
+    "Extras",
+  ];
+
+  String selectedCategory = "All";
+
+  void _filterByCategory(String category) {
+    setState(() {
+      selectedCategory = category;
+
+      if (category == "All") {
+        filteredItems = restaurantItems;
+        return;
+      }
+
+      filteredItems = restaurantItems
+          .where((item) =>
+      item.category.toLowerCase() == category.toLowerCase())
+          .toList();
+    });
+  }
+
   // ==================== MENU ====================
   final List<FoodItem> restaurantItems = [
     // PIZZA
@@ -42,12 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
     FoodItem(id: 'p4', name: 'Quattro Formaggi', price: 185, category: 'Pizza'),
     FoodItem(id: 'p5', name: 'Chicken Barbecue', price: 200, category: 'Pizza'),
     FoodItem(id: 'p6', name: 'Watercress', price: 180, category: 'Pizza'),
-    FoodItem(
-      id: 'p7',
-      name: 'Funghi (Mushroom)',
-      price: 150,
-      category: 'Pizza',
-    ),
+    FoodItem(id: 'p7', name: 'Funghi (Mushroom)', price: 150, category: 'Pizza'),
     FoodItem(id: 'p8', name: 'Shrimp', price: 250, category: 'Pizza'),
     FoodItem(id: 'p9', name: 'Saver', price: 200, category: 'Pizza'),
     FoodItem(id: 'p10', name: 'Hawaiian', price: 195, category: 'Pizza'),
@@ -55,105 +79,30 @@ class _HomeScreenState extends State<HomeScreen> {
     FoodItem(id: 'p12', name: 'Potato', price: 170, category: 'Pizza'),
 
     // MAIN COURSE
-    FoodItem(
-      id: 'm1',
-      name: 'Grilled Chicken',
-      price: 240,
-      category: 'Main Course',
-    ),
-    FoodItem(
-      id: 'm2',
-      name: 'Chicken Berry',
-      price: 260,
-      category: 'Main Course',
-    ),
-    FoodItem(
-      id: 'm3',
-      name: 'Chicken Olive Lover',
-      price: 250,
-      category: 'Main Course',
-    ),
-    FoodItem(
-      id: 'm4',
-      name: 'Beef Stroganoff',
-      price: 340,
-      category: 'Main Course',
-    ),
+    FoodItem(id: 'm1', name: 'Grilled Chicken', price: 240, category: 'Main Course'),
+    FoodItem(id: 'm2', name: 'Chicken Berry', price: 260, category: 'Main Course'),
+    FoodItem(id: 'm3', name: 'Chicken Olive Lover', price: 250, category: 'Main Course'),
+    FoodItem(id: 'm4', name: 'Beef Stroganoff', price: 340, category: 'Main Course'),
 
     // PASTA
     FoodItem(id: 'pa1', name: 'Alfredo', price: 170, category: 'Pasta'),
     FoodItem(id: 'pa2', name: 'Arrabiata', price: 100, category: 'Pasta'),
     FoodItem(id: 'pa3', name: 'Norcina', price: 200, category: 'Pasta'),
     FoodItem(id: 'pa4', name: 'Salmon', price: 210, category: 'Pasta'),
-    FoodItem(
-      id: 'pa5',
-      name: 'Fruit di Mare (Seafood)',
-      price: 230,
-      category: 'Pasta',
-    ),
+    FoodItem(id: 'pa5', name: 'Fruit di Mare (Seafood)', price: 230, category: 'Pasta'),
     FoodItem(id: 'pa6', name: 'Vegetables', price: 140, category: 'Pasta'),
 
     // BURGER
-    FoodItem(
-      id: 'b1',
-      name: 'Classic Burger (Single)',
-      price: 130,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b2',
-      name: 'Classic Burger (Double)',
-      price: 205,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b3',
-      name: 'Beef Bacon Burger (Single)',
-      price: 160,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b4',
-      name: 'Beef Bacon Burger (Double)',
-      price: 235,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b5',
-      name: 'Mix Cheese Burger (Single)',
-      price: 175,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b6',
-      name: 'Mix Cheese Burger (Double)',
-      price: 250,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b7',
-      name: 'Mushroom Burger (Single)',
-      price: 155,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b8',
-      name: 'Mushroom Burger (Double)',
-      price: 230,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b9',
-      name: 'Smash Burger (Single)',
-      price: 130,
-      category: 'Burger',
-    ),
-    FoodItem(
-      id: 'b10',
-      name: 'Smash Burger (Double)',
-      price: 205,
-      category: 'Burger',
-    ),
+    FoodItem(id: 'b1', name: 'Classic Burger (Single)', price: 130, category: 'Burger'),
+    FoodItem(id: 'b2', name: 'Classic Burger (Double)', price: 205, category: 'Burger'),
+    FoodItem(id: 'b3', name: 'Beef Bacon Burger (Single)', price: 160, category: 'Burger'),
+    FoodItem(id: 'b4', name: 'Beef Bacon Burger (Double)', price: 235, category: 'Burger'),
+    FoodItem(id: 'b5', name: 'Mix Cheese Burger (Single)', price: 175, category: 'Burger'),
+    FoodItem(id: 'b6', name: 'Mix Cheese Burger (Double)', price: 250, category: 'Burger'),
+    FoodItem(id: 'b7', name: 'Mushroom Burger (Single)', price: 155, category: 'Burger'),
+    FoodItem(id: 'b8', name: 'Mushroom Burger (Double)', price: 230, category: 'Burger'),
+    FoodItem(id: 'b9', name: 'Smash Burger (Single)', price: 130, category: 'Burger'),
+    FoodItem(id: 'b10', name: 'Smash Burger (Double)', price: 205, category: 'Burger'),
 
     // SALADS
     FoodItem(id: 's1', name: 'Rocca Salad', price: 80, category: 'Salads'),
@@ -166,12 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
     FoodItem(id: 'e4', name: 'Ranch Sauce', price: 20, category: 'Extras'),
     FoodItem(id: 'e5', name: 'Freskas', price: 40, category: 'Extras'),
     FoodItem(id: 'e6', name: 'Onion Rings', price: 40, category: 'Extras'),
-    FoodItem(
-      id: 'e7',
-      name: 'Mozzarella Sticks',
-      price: 50,
-      category: 'Extras',
-    ),
+    FoodItem(id: 'e7', name: 'Mozzarella Sticks', price: 50, category: 'Extras'),
   ];
 
   late List<FoodItem> filteredItems;
@@ -188,9 +132,9 @@ class _HomeScreenState extends State<HomeScreen> {
       filteredItems = restaurantItems
           .where(
             (item) =>
-                item.name.toLowerCase().contains(query.toLowerCase()) ||
-                item.category.toLowerCase().contains(query.toLowerCase()),
-          )
+        item.name.toLowerCase().contains(query.toLowerCase()) ||
+            item.category.toLowerCase().contains(query.toLowerCase()),
+      )
           .toList();
     });
   }
@@ -231,6 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
+          // SEARCH BAR
           Padding(
             padding: const EdgeInsets.all(16),
             child: TextField(
@@ -250,6 +195,42 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
+          // ========================== CATEGORY NAVBAR ==========================
+          Container(
+            height: 50,
+            margin: const EdgeInsets.symmetric(horizontal: 8),
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: categories.length,
+              itemBuilder: (context, index) {
+                final cat = categories[index];
+                final bool active = selectedCategory == cat;
+
+                return GestureDetector(
+                  onTap: () => _filterByCategory(cat),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    margin: const EdgeInsets.symmetric(horizontal: 6),
+                    decoration: BoxDecoration(
+                      color: active ? Colors.green : Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Center(
+                      child: Text(
+                        cat,
+                        style: TextStyle(
+                          color: active ? Colors.white : Colors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          // ============================= GRID VIEW =============================
           Expanded(
             child: GridView.builder(
               padding: const EdgeInsets.all(12),
@@ -322,7 +303,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          // removed currency label
                           '${item.price}',
                           style: const TextStyle(
                             fontSize: 16,
@@ -341,7 +321,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 vertical: 8,
                               ),
                             ),
-                            onPressed: () => _addToCart(item), // changed
+                            onPressed: () => _addToCart(item),
                             child: const Text(
                               "Add",
                               style: TextStyle(
@@ -366,17 +346,14 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: _onNavBarTapped,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'Menu'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart),
-            label: 'Cart',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Cart'),
           BottomNavigationBarItem(icon: Icon(Icons.payment), label: 'Checkout'),
         ],
       ),
     );
   }
 
-  // added: add item to globalCart (increments quantity if exists)
+  // add item to globalCart (increments quantity if exists)
   void _addToCart(FoodItem item) {
     final index = globalCart.indexWhere((e) => e['id'] == item.id);
     if (index >= 0) {

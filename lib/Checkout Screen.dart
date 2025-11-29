@@ -26,12 +26,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return s;
   }
 
-  double _delivery() {
-    return globalCart.isEmpty ? 0.0 : 3.0;
-  }
-
+  // 🔥 REMOVED DELIVERY COMPLETELY
   double _total() {
-    return _subtotal() + _delivery();
+    return _subtotal();
   }
 
   @override
@@ -182,23 +179,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Delivery:',
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                      Text(
-                        _delivery().toStringAsFixed(2),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                        ),
-                      ),
-                    ],
-                  ),
                   const Divider(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -233,17 +213,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
               child: _loading
                   ? const SizedBox(
-                      height: 16,
-                      width: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
+                height: 16,
+                width: 16,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
+              )
                   : const Text(
-                      'Complete Order',
-                      style: TextStyle(color: Colors.white, fontSize: 16),
-                    ),
+                'Complete Order',
+                style: TextStyle(color: Colors.white, fontSize: 16),
+              ),
             ),
           ],
         ),
@@ -283,16 +263,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         return;
       }
 
-      // prepare items to store
       final itemsToSave = globalCart
           .map(
             (e) => {
-              'id': e['id'],
-              'name': e['name'],
-              'quantity': e['quantity'],
-              'price': (e['price'] as num).toDouble(),
-            },
-          )
+          'id': e['id'],
+          'name': e['name'],
+          'quantity': e['quantity'],
+          'price': (e['price'] as num).toDouble(),
+        },
+      )
           .toList();
 
       await FirebaseFirestore.instance.collection('orders').add({
@@ -300,7 +279,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         'userId': user.uid,
         'items': itemsToSave,
         'subtotal': _subtotal(),
-        'delivery': _delivery(),
         'total': _total(),
         'address': address,
         'paymentMethod': _paymentMethod,
@@ -308,7 +286,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         'timestamp': FieldValue.serverTimestamp(),
       });
 
-      // clear cart after success
       setState(() {
         globalCart.clear();
       });
