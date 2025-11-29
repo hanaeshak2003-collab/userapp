@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "777672543557",
+    "project_id": "rmss-e43e1",
+    "storage_bucket": "rmss-e43e1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:777672543557:android:08df8b9adfb0cce186822c",
+        "android_client_info": {
+          "package_name": "com.example.userapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqphJrj1cA5G6_TA2pesKnQdp3IO93oYQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

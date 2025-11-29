@@ -1,0 +1,38 @@
+name: untitled9
+description: "A new Flutter project with Firebase setup."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Firebase packages
+  firebase_core: ^3.4.0
+  firebase_auth: ^5.3.4
+  cloud_firestore: ^5.4.4
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Uncomment and add your assets if needed
+  # assets:
+  #   - assets/images/
+
+  # Uncomment and add your fonts if needed
+  # fonts:
+  #   - family: MyFont
+  #     fonts:
+  #       - asset: fonts/MyFont-Regular.ttf
+  #       - asset: fonts/MyFont-Bold.ttf
