@@ -213,17 +213,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
               child: _loading
                   ? const SizedBox(
-                height: 16,
-                width: 16,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
+                      height: 16,
+                      width: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
                   : const Text(
-                'Complete Order',
-                style: TextStyle(color: Colors.white, fontSize: 16),
-              ),
+                      'Complete Order',
+                      style: TextStyle(color: Colors.white, fontSize: 16),
+                    ),
             ),
           ],
         ),
@@ -266,12 +266,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       final itemsToSave = globalCart
           .map(
             (e) => {
-          'id': e['id'],
-          'name': e['name'],
-          'quantity': e['quantity'],
-          'price': (e['price'] as num).toDouble(),
-        },
-      )
+              'id': e['id'],
+              'name': e['name'],
+              'quantity': e['quantity'],
+              'price': (e['price'] as num).toDouble(),
+            },
+          )
           .toList();
 
       await FirebaseFirestore.instance.collection('orders').add({
